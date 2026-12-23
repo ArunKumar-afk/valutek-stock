@@ -2183,7 +2183,7 @@ section[id] { scroll-margin-top: 90px; }
 .chip-tx b { font-size: max(10.5px, calc(13 * var(--u))); font-weight: 700; color: #1e293b; line-height: 1.2; white-space: nowrap; }
 .chip-tx small { font-size: max(9px, calc(11 * var(--u))); color: #64748b; font-weight: 500; line-height: 1.25; white-space: nowrap; }
 .stk-chip.slot-tl { left: 0; right: auto; top: calc(22 * var(--u)); } .stk-chip.slot-tr { right: 0; left: auto; top: calc(22 * var(--u)); }
-.stk-chip.slot-bl { left: 0; right: auto; top: calc(548 * var(--u)); } .stk-chip.slot-br { right: 0; left: auto; top: calc(548 * var(--u)); }
+.stk-chip.slot-bl { left: 0; right: auto; top: calc(568 * var(--u)); } .stk-chip.slot-br { right: 0; left: auto; top: calc(568 * var(--u)); }
 @media (prefers-reduced-motion: reduce) { .stk-chip { opacity: 1; transform: none; transition: none; } }
 @keyframes stkFloat { 0%, 100% { --j: 0px; } 50% { --j: calc(7 * var(--u)); } }
 @media (prefers-reduced-motion: reduce) { .stk-plate, .stk-logo, .stk-label, .stk-chip { animation: none !important; } }
@@ -2294,3 +2294,11 @@ html.lenis, html.lenis body { height: auto; }
 /* CTA button stays white on the blue card */
 .cta-box .btn-primary, .cta-box .btn-large { background: #fff !important; color: #1E3A8A !important; box-shadow: 0 10px 30px rgba(2,6,23,.25) !important; }
 .cta-box .btn-primary:hover { background: #EFF6FF !important; box-shadow: 0 16px 40px rgba(2,6,23,.35), 0 0 0 5px rgba(255,255,255,.18) !important; }
+
+/* hero chips: all visible, drifting */
+.stk-chip.show { animation: chipDrift var(--t, 5s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+.stk-chip.slot-tr.show, .stk-chip.slot-bl.show { animation-name: chipDriftB; }
+@keyframes chipDrift { 0%, 100% { translate: 0 0; } 50% { translate: 6px -10px; } }
+@keyframes chipDriftB { 0%, 100% { translate: 0 0; } 50% { translate: -6px -10px; } }
+.stk-paused .stk-chip { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .stk-chip.show { animation: none; } }
