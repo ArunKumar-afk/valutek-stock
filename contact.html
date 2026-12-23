@@ -25,7 +25,7 @@
 
     <title>Contact Valutek AI | Book a Demo of ValuCore</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=41">
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -49,10 +49,11 @@
         <div class="container nav-content">
             <a href="index.html" class="logo" style="text-decoration: none;">
                 <img src="logo new.png" alt="ValuTek AI">
-                <span class="logo-text">ValuTek.ai</span>
+                <img src="logo-text-nav.png" alt="ValuTek.ai" class="logo-wordmark">
             </a>
             <nav class="nav-links">
                 <a href="product.html">ValuCore</a>
+                <a href="about.html">About Us</a>
                 <a href="blog.html">Blog</a>
                 <a href="contact.html" class="active">Contact</a>
             </nav>
@@ -86,7 +87,7 @@
             <div class="footer-brand">
                 <a href="index.html" class="logo" style="text-decoration: none;">
                 <img src="logo new.png" alt="ValuTek AI">
-                <span class="logo-text" style="color: #FFFFFF; font-weight: 800; font-size: 1.5rem; background: none; -webkit-text-fill-color: #FFFFFF;">ValuTek.ai</span>
+                <img src="logo-text-footer.png" alt="ValuTek.ai" class="logo-wordmark">
             </a>
                 <p class="footer-tagline">Digitizing the backbone of property valuation with connected intelligence.</p>
             </div>
@@ -94,6 +95,7 @@
                 <h4>Navigation</h4>
                 <a href="index.html">Home</a>
                 <a href="product.html">ValuCore</a>
+                <a href="about.html">About Us</a>
                 <a href="blog.html">Blog</a>
                 <a href="contact.html">Contact</a>
             </div>
@@ -114,19 +116,7 @@
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 0a. Initialize Lenis Smooth Scrolling
-            const lenis = new Lenis({
-                duration: 1.2,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                smooth: true
-            });
-
-            function raf(time) {
-                lenis.raf(time);
-                requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
-
+            
             // 0b. Inject Reading Progress Bar
             const progressBar = document.createElement('div');
             progressBar.id = 'scroll-progress';
@@ -410,15 +400,41 @@
                 <h3>Book a Demo</h3>
                 <p>See ValuTek in action. We'll show you how to streamline your operations.</p>
             </div>
-            <form class="demo-form" onsubmit="event.preventDefault(); alert('Demo request submitted!'); document.getElementById('demoModal').classList.remove('active');" style="display: flex; flex-direction: column; gap: 1rem;">
-                <input type="text" placeholder="Name *" required class="form-input" style="width: 100%;">
-                <input type="email" placeholder="Work Email *" required class="form-input" style="width: 100%;">
-                <input type="tel" placeholder="Contact Number" class="form-input" style="width: 100%;">
-                <input type="text" placeholder="Organization Name" class="form-input" style="width: 100%;">
-                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Submit Request</button>
+            <form class="demo-form" novalidate>
+                <div class="field" data-field="name">
+                    <input id="df-name" name="name" type="text" class="field-input" placeholder=" " autocomplete="name" required>
+                    <label for="df-name">Full name *</label>
+                    <span class="field-state" aria-hidden="true"></span>
+                    <p class="field-msg" role="alert"></p>
+                </div>
+                <div class="field" data-field="email">
+                    <input id="df-email" name="email" type="email" class="field-input" placeholder=" " autocomplete="email" required>
+                    <label for="df-email">Work email *</label>
+                    <span class="field-state" aria-hidden="true"></span>
+                    <p class="field-msg" role="alert"></p>
+                </div>
+                <div class="field" data-field="phone">
+                    <input id="df-phone" name="phone" type="tel" class="field-input" placeholder=" " autocomplete="tel" inputmode="tel">
+                    <label for="df-phone">Contact number <em>(optional)</em></label>
+                    <span class="field-state" aria-hidden="true"></span>
+                    <p class="field-msg" role="alert"></p>
+                </div>
+                <div class="field" data-field="org">
+                    <input id="df-org" name="org" type="text" class="field-input" placeholder=" " autocomplete="organization" >
+                    <label for="df-org">Organization <em>(optional)</em></label>
+                    <span class="field-state" aria-hidden="true"></span>
+                    <p class="field-msg" role="alert"></p>
+                </div>
+                <button type="submit" class="send-pill"><span class="send-label">Submit Request</span><span class="send-fly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="send-btn"><i class="ic-plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></i><i class="ic-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></span></button>
+                <p class="form-note">We reply within one business day. No spam, ever.</p>
             </form>
         </div>
     </div>
+<script src="send.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="footer-reveal.js"></script>
+<script src="smooth.js"></script>
 </body>
 </html>
 
