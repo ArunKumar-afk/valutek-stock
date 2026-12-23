@@ -2249,3 +2249,48 @@ section[id] { scroll-margin-top: 90px; }
 .stk-paused .stk-plate, .stk-paused .stk-logo { animation-play-state: paused !important; }
 /* keep scroll painting cheap */
 .hw-card, .hw-lap, .stk-chip { will-change: auto; }
+
+/* ===== Button hover: light sweep + lift (capsule CTAs) ===== */
+.btn { isolation: isolate; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .35s ease, color .35s ease, border-color .35s ease !important; }
+.btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); transition: none; }
+.btn:hover::after { left: 130%; transition: left .7s ease; }
+.btn:hover { transform: translateY(-3px) scale(1.03); }
+.btn:active { transform: translateY(0) scale(.98); transition-duration: .1s; }
+.btn-primary:hover, .btn-all-insights:hover { box-shadow: 0 14px 34px rgba(37,99,235,.45), 0 0 0 5px rgba(59,130,246,.16) !important; }
+.btn-outline::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: linear-gradient(135deg, #2563eb, #3b82f6); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.btn-outline:hover::before { transform: scaleX(1); }
+.btn-outline:hover { color: #fff !important; border-color: #2563eb !important; background: #fff; box-shadow: 0 12px 28px rgba(37,99,235,.3) !important; }
+.btn-outline:hover::after { background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); }
+.send-pill::after { display: none; }
+
+/* ===== About page ===== */
+.about-hero { padding: 10rem 0 4rem; background: linear-gradient(180deg, #F0F5FF 0%, var(--background) 100%); text-align: center; }
+.about-hero h1 { max-width: 880px; margin: 1rem auto 1.25rem; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.12; color: var(--primary-dark); letter-spacing: -.02em; }
+.about-hero p { max-width: 720px; margin: 0 auto; color: #475569; font-size: 1.15rem; line-height: 1.7; }
+.about-section { padding: 4rem 0; }
+.about-band { background: #F0F5FF; }
+.about-grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+.about-grid.g3 { grid-template-columns: repeat(3, 1fr); } .about-grid.g4 { grid-template-columns: repeat(4, 1fr); }
+.about-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; padding: 2rem 1.75rem; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease, box-shadow .3s ease, border-color .3s ease; }
+.about-card.in, .about-stat.in { opacity: 1; transform: none; }
+.about-card:hover { transform: translateY(-6px); border-color: #93C5FD; box-shadow: 0 18px 40px rgba(37,99,235,.12); }
+.about-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #EFF6FF; color: #2563EB; margin-bottom: 1.25rem; }
+.about-ic svg { width: 26px; height: 26px; }
+.about-card h3 { color: #0F172A; font-size: 1.25rem; margin-bottom: .6rem; } .about-card p { color: #64748B; font-size: .97rem; line-height: 1.65; }
+.about-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.about-lead { color: #475569; font-size: 1.1rem; line-height: 1.7; margin: 1rem 0 1.75rem; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.about-stat { background: #fff; border-radius: 18px; padding: 1.6rem 1.2rem; text-align: center; border: 1px solid #DBEAFE; opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.about-stat b { display: block; font-size: 2.2rem; color: #1E3A8A; font-weight: 800; } .about-stat span { color: #64748B; font-size: .92rem; font-weight: 500; }
+@media (max-width: 1023px) { .about-grid.g4 { grid-template-columns: repeat(2, 1fr); } .about-split { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .about-grid.g3, .about-grid.g4 { grid-template-columns: 1fr; } .about-hero { padding-top: 8rem; } }
+
+/* ===== smooth scrolling support (Lenis) ===== */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* CTA button stays white on the blue card */
+.cta-box .btn-primary, .cta-box .btn-large { background: #fff !important; color: #1E3A8A !important; box-shadow: 0 10px 30px rgba(2,6,23,.25) !important; }
+.cta-box .btn-primary:hover { background: #EFF6FF !important; box-shadow: 0 16px 40px rgba(2,6,23,.35), 0 0 0 5px rgba(255,255,255,.18) !important; }
