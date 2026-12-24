@@ -150,10 +150,7 @@ window.__onReady( () => {
                 } else {
                      const container = document.getElementById('blog-posts-container');
                      if(container) container.innerHTML = `
-                        <div style="grid-column: 1 / -1; text-align: center; padding: 6rem 2rem;">
-                            <h3 style="font-size: 1.75rem; color: var(--text-primary); margin-bottom: 0.75rem;">Blogs Coming Soon</h3>
-                            <p style="color: var(--text-secondary); font-size: 1.05rem; max-width: 420px; margin: 0 auto;">We're working on insightful content for you. Check back soon for updates, news, and expert insights from ValuTek AI.</p>
-                        </div>`;
+                        <div class="blog-card blog-skeleton" aria-hidden="true"><div class="sk sk-img"></div><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line sk-w70"></div><div class="sk sk-btn"></div></div><div class="blog-card blog-skeleton" aria-hidden="true"><div class="sk sk-img"></div><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line sk-w70"></div><div class="sk sk-btn"></div></div><div class="blog-card blog-skeleton" aria-hidden="true"><div class="sk sk-img"></div><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line sk-w70"></div><div class="sk sk-btn"></div></div>`;
                 }
             };
 
