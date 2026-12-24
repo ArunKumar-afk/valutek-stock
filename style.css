@@ -2370,3 +2370,6 @@ html.lenis, html.lenis body { height: auto; }
   filter: drop-shadow(var(--sx) var(--sy) 30px rgba(30,58,138,.28)); }
 .lt-glare { position: absolute; inset: 0; pointer-events: none; transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(1.02);
   background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.35), rgba(255,255,255,0) 45%); mix-blend-mode: soft-light; }
+
+/* Workflow Automation chip nudged right */
+.stk-chip.slot-br { margin-right: calc(-44 * var(--u)); }

@@ -1,9 +1,29 @@
 // Demo request form: friendly inline validation + paper-plane submit animation.
+// Leads are posted to the Google Apps Script web app below, which appends a row to the "Valutek" sheet.
+// Paste your deployed web-app URL (ends with /exec) here:
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzRpIiiMrLKTWHWygC6oEeFssBSsw10mbYaC9Xl20C3y6JR-XGY_2xFsjjiAHHrTbv8/exec';
+var SHEET_NAME = 'Valutek';
+
+function sendToSheet(form, fields) {
+  if (!SHEET_URL) { console.warn('send.js: SHEET_URL is empty - lead was not sent to the sheet.'); return; }
+  var val = function (k) { var f = fields.filter(function (x) { return x.key === k; })[0]; return f ? f.input.value.trim() : ''; };
+  var payload = {
+    source: SHEET_NAME,
+    name: val('name'),
+    email: val('email'),
+    phone: val('phone'),
+    subject: val('org') + (location.pathname ? '  [page: ' + (location.pathname === '/' ? 'home' : location.pathname.replace(/^\//, '')) + ']' : ''),
+    message: val('org') ? 'Organization: ' + val('org') : ''
+  };
+  try {
+    // text/plain avoids a CORS preflight; Apps Script still receives the JSON in postData.contents
+    fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), keepalive: true });
+  } catch (e) { console.warn('send.js: could not reach the sheet', e); }
+}
 document.querySelectorAll('.demo-form').forEach(function (form) {
   var pill = form.querySelector('.send-pill');
   if (!pill) return;
   var busy = false;
-  var FREE = /@(gmail|yahoo|outlook|hotmail|live|aol|icloud|proton(mail)?)\./i;
 
   var rules = {
     name: function (v) {
@@ -12,9 +32,8 @@ document.querySelectorAll('.demo-form').forEach(function (form) {
       if (!/^[\p{L}][\p{L}\s.'-]*$/u.test(v)) return 'Names can only include letters, spaces, dots, hyphens and apostrophes.';
     },
     email: function (v) {
-      if (!v) return 'We need your work email to send the demo details.';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'That doesn\u2019t look like an email yet \u2014 try name@company.com.';
-      if (FREE.test(v)) return 'Please use your work email (a company address) rather than a personal one.';
+      if (!v) return 'We need your email to send the demo details.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'That doesn\u2019t look like an email yet \u2014 try name@example.com.';
     },
     phone: function (v) {
       if (!v) return;
@@ -70,6 +89,7 @@ document.querySelectorAll('.demo-form').forEach(function (form) {
       return;
     }
     busy = true;
+    sendToSheet(form, fields);
     pill.classList.add('sending');
     setTimeout(function () {
       pill.classList.add('sent');
