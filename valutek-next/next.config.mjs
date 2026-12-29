@@ -10,7 +10,7 @@ const nextConfig = {
     async rewrites() {
       return [
         { source: '/index.html', destination: '/' },
-        { source: '/:page(about|product|contact|blog|blog-post).html', destination: '/:page' },
+        { source: '/:page(about|product|contact|who-we-serve|security).html', destination: '/:page' },
       ];
     },
   }),

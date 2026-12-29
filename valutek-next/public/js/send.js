@@ -93,6 +93,20 @@ document.querySelectorAll('.demo-form').forEach(function (form) {
     pill.classList.add('sending');
     setTimeout(function () {
       pill.classList.add('sent');
+      var inModal = !!form.closest('#demoModal');
+      if (!inModal) {
+        // contact page: hold the round tick for a moment, then reset so another request can be sent
+        var note = form.querySelector('.form-note');
+        var noteText = note ? note.textContent : '';
+        if (note) note.textContent = 'Thank you. We will be in touch shortly.';
+        reset();
+        setTimeout(function () {
+          pill.classList.remove('sent', 'sending');
+          if (note) note.textContent = noteText;
+          busy = false;
+        }, 3500);
+        return;
+      }
       setTimeout(function () {
         pill.classList.remove('sent', 'sending');
         var m = document.getElementById('demoModal');
