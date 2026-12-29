@@ -691,9 +691,6 @@ p {
     animation: scrollSlider 25s linear infinite;
 }
 
-.logo-track:hover {
-    animation-play-state: paused; /* Nice detail: Pause hover scrolling style */
-}
 
 @keyframes scrollSlider {
     0% { transform: translateX(0); }
@@ -2605,3 +2602,12 @@ html, body { background: #F8FAFC !important; }
 .ed-quote em { font-style: normal; color: #93C5FD; }
 .nav-caret { margin-left: .3rem; vertical-align: middle; }
 .contact-main { padding-bottom: 8rem !important; }
+
+/* ===== Client logo carousel (one line, auto-scrolling) ===== */
+.logo-marquee { overflow: hidden; margin-top: 1.5rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.logo-track { display: flex; align-items: center; gap: 0; width: max-content; animation: logoScroll 28s linear infinite; }
+.logo-track .trust-logo { flex: none; display: flex; align-items: center; justify-content: center; padding: 0 3rem; }
+.logo-track .trust-logo img { width: auto; max-width: none; filter: grayscale(100%) opacity(.55); transition: filter .3s ease, transform .3s ease; }
+.logo-track .trust-logo img:hover { filter: none; transform: scale(1.06); }
+@keyframes logoScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logo-marquee { overflow-x: auto; } }

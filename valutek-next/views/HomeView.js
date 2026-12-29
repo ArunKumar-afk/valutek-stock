@@ -14,6 +14,14 @@ const SCRIPTS = [
   "/js/smooth.js"
 ];
 
+const LOGOS = [
+  { src: "/Bank of west.png", alt: "Bank of the West", h: "38px" },
+  { src: "/GlobalPayments_Wordmark_RGB-removebg-preview.png", alt: "Global Payments", h: "30px" },
+  { src: "/mahindra finance.png", alt: "Mahindra Finance", h: "42px" },
+  { src: "/usaa.png", alt: "USAA", h: "35px" },
+  { src: "/mahindra-home-finance.png", alt: "Mahindra Home Finance", h: "40px" },
+];
+
 const PROBLEMS = [
   ["Slow turnaround", "Allocating and chasing valuers and advocates takes repeated follow-ups."],
   ["Uneven standards", "Two advocates can apply two different checklists to the same kind of case."],
@@ -105,11 +113,14 @@ export default function HomeView() {
       <section className="trust-section">
         <div className="container">
           <h2 className="section-title">Trusted partners and strict governance</h2>
-          <div className="logo-row">
-            <div className="trust-logo"><img src="/Bank of west.png" alt="Bank of the West" /></div>
-            <div className="trust-logo"><img src="/GlobalPayments_Wordmark_RGB-removebg-preview.png" alt="Global Payments" style={{ height: "30px" }} /></div>
-            <div className="trust-logo"><img src="/mahindra finance.png" alt="Mahindra Finance" /></div>
-            <div className="trust-logo"><img src="/usaa.png" alt="USAA" style={{ height: "35px" }} /></div>
+          <div className="logo-marquee" aria-label="Partner logos">
+            <div className="logo-track">
+              {[...LOGOS, ...LOGOS].map((l, i) => (
+                <div className="trust-logo" key={i} aria-hidden={i >= LOGOS.length ? "true" : undefined}>
+                  <img src={l.src} alt={l.alt} style={{ height: l.h }} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
