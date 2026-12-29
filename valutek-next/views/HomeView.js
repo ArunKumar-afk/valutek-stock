@@ -52,9 +52,9 @@ export default function HomeView() {
         <div className="container hero-content">
           <div className="hero-text">
             <h1 className="fade-in-up" style={{ fontSize: 'clamp(2.6rem, 5.4vw, 4rem)', lineHeight: 1.1, marginBottom: '1rem' }}>
-              Advanced Agentic<br />Intelligence for<br />Global Enterprise.
+              Intelligent systems<br />for decisions<br />that matter.
             </h1>
-            <p className="fade-in-up delay-1">Valutek AI researches, engineers, and operates the next generation of autonomous infrastructure. We specialize in building secure, high-stakes intelligence systems for property valuation and legal scrutiny that power modern industry.</p>
+            <p className="fade-in-up delay-1">Valutek AI researches, engineers, and operates the next generation of intelligent infrastructure. We specialize in building secure, high-stakes AI and workflow systems, agentic and otherwise, for property valuation and legal scrutiny that power modern industry.</p>
             <div className="hero-cta fade-in-up delay-2">
               <button onClick={openDemo} className="btn btn-primary btn-large">Request a Demo</button>
               <button onClick={goProduct} className="btn btn-outline btn-large">Explore Our Products</button>
@@ -68,13 +68,13 @@ export default function HomeView() {
                 <i tabIndex="0" aria-label="Enterprise Infrastructure" className="stk-plate layer k-infra p5"></i>
                 <i tabIndex="0" aria-label="Data & Integrations" className="stk-plate layer k-data p4"></i>
                 <i tabIndex="0" aria-label="Configurable Workflow" className="stk-plate layer k-flow p3"></i>
-                <i tabIndex="0" aria-label="Agentic Layer" className="stk-plate layer k-agentic p2"></i>
+                <i tabIndex="0" aria-label="Intelligence Layer" className="stk-plate layer k-agentic p2"></i>
                 <i className="stk-plate p1"></i>
               </div>
               <img className="stk-logo" src="/logo new.png" alt="" />
               <div className="stk-label layer k-agentic">
                 <svg viewBox="0 0 24 24" {...stroke}><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /></svg>
-                <span>Agentic Layer</span>
+                <span>Intelligence Layer</span>
               </div>
               <div className="stk-label layer k-flow">
                 <svg viewBox="0 0 24 24" {...stroke}><path d="M12 2 2 7l10 5 10-5-10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
@@ -94,7 +94,7 @@ export default function HomeView() {
               </div>
               <div className="stk-chip c-agents">
                 <span className="chip-ic"><svg viewBox="0 0 24 24" {...stroke}><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /></svg></span>
-                <span className="chip-tx"><b>AI Agents</b><small>Autonomous workflows</small></span>
+                <span className="chip-tx"><b>AI &amp; Automation</b><small>Agentic and beyond</small></span>
               </div>
               <div className="stk-chip c-wf">
                 <span className="chip-ic"><svg viewBox="0 0 24 24" {...stroke}><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8 16.5l8-9M18 8.5v7" /></svg></span>

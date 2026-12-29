@@ -51,7 +51,7 @@ export function Footer() {
             <img src="/logo new.png" alt="Valutek" />
             <img src="/logo-text-footer.png" alt="Valutek" className="logo-wordmark" />
           </a>
-          <p className="footer-tagline"><b>Valutek</b>: Agentic intelligence and workflow for high-stakes industries.</p>
+          <p className="footer-tagline"><b>Valutek</b>: Intelligent systems and workflow for high-stakes industries.</p>
         </div>
         <div className="footer-nav">
           <h4>Company</h4>
