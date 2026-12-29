@@ -4,7 +4,7 @@ import { openDemo, closeDemo } from './demo';
 export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
-  { href: '/product', label: 'Product', children: [{ href: '/product', label: 'ValuCore360' }] },
+  { href: '/product', label: 'Product' },
   { href: '/who-we-serve', label: 'Who We Serve' },
   { href: '/security', label: 'Security & Compliance' },
   { href: '/contact', label: 'Contact' },
@@ -56,7 +56,7 @@ export function Footer() {
         <div className="footer-nav">
           <h4>Company</h4>
           <a href="/about">About</a>
-          <a href="/product">Product: ValuCore360</a>
+          <a href="/product">Product</a>
           <a href="/who-we-serve">Who We Serve</a>
           <a href="/security">Security</a>
           <a href="/contact">Contact</a>

@@ -23,6 +23,11 @@ window.__onReady(function () {
   }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 0.07 + 's'; io.observe(el); });
 
+  var fio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); fio.unobserve(e.target); } });
+  }, { threshold: .1 });
+  document.querySelectorAll('.faq-item').forEach(function (el, i) { el.style.transitionDelay = (i * 0.08) + 's'; fio.observe(el); });
+
   var faq = document.querySelectorAll('.faq-item');
   faq.forEach(function (item) {
     var tr = item.querySelector('.faq-trigger');

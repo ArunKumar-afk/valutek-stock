@@ -13,7 +13,7 @@ const INSTITUTIONS = [
   ["Housing Finance Companies", "Home lending is where we start."],
 ];
 const TEAMS = [
-  ["Credit", "Consistent checks and a reference value at approval."],
+  ["Technical", "Consistent checks and a reference value at approval."],
   ["Legal", "One place for advocate work and reports."],
   ["Operations", "Case status without phone follow-ups."],
   ["Risk and Compliance", "A clearer record of who did what."],
@@ -36,7 +36,7 @@ export default function WhoView() {
     <>
       <Nav active="/who-we-serve" />
       <PageHero badge="Who We Serve" title="Built for lenders, and the teams inside them">
-        <p>Banks, NBFCs and housing finance companies, and the credit, legal, operations, risk and IT teams that touch every file.</p>
+        <p>Banks, NBFCs and Housing Finance Companies, and the technical, legal, operations, risk and IT teams that touch every file.</p>
       </PageHero>
 
       <section className="ed-section">

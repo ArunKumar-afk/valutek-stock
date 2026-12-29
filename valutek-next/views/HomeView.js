@@ -45,7 +45,7 @@ export default function HomeView() {
             <h1 className="fade-in-up" style={{ fontSize: 'clamp(2.6rem, 5.4vw, 4rem)', lineHeight: 1.1, marginBottom: '1rem' }}>
               Advanced Agentic<br />Intelligence for<br />Global Enterprise.
             </h1>
-            <p className="fade-in-up delay-1">Valutek AI researches, engineers, and operates the next generation of autonomous infrastructure. We specialize in building the secure, property valuation, legal scrutiny, high-stakes intelligence systems that power modern industry.</p>
+            <p className="fade-in-up delay-1">Valutek AI researches, engineers, and operates the next generation of autonomous infrastructure. We specialize in building secure, high-stakes intelligence systems for property valuation and legal scrutiny that power modern industry.</p>
             <div className="hero-cta fade-in-up delay-2">
               <button onClick={openDemo} className="btn btn-primary btn-large">Request a Demo</button>
               <button onClick={goProduct} className="btn btn-outline btn-large">Explore ValuCore360</button>
