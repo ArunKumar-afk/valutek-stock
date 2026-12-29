@@ -16,14 +16,14 @@ export default function AboutView() {
     <>
       <Nav active="/about" />
       <PageHero badge="About Valutek" title="Who we are">
-        <p>Valutek is a technology company focused on the operational side of lending. We build workflow and AI software for banks, NBFCs and housing finance companies, beginning with the collateral decisions behind every home loan.</p>
+        <p>Valutek is a technology company that builds workflow and AI systems for regulated, high-stakes industries. We began with lending, building for banks, NBFCs and Housing Finance Companies, starting with the collateral decisions behind every home loan.</p>
       </PageHero>
 
       <section className="about-section">
         <div className="container">
           <div className="about-grid g2">
-            <Card icon="eye" title="Our vision">To be the trusted system of action for lending operations, where every file has an owner, a clear status and a decision that can be explained.</Card>
-            <Card icon="target" title="Our mission">To help lenders complete valuation, legal scrutiny and related work faster and more consistently, by combining configurable workflows with responsible AI around the systems they already use.</Card>
+            <Card icon="eye" title="Our vision">To be the trusted system of action for high-stakes operations, where every file has an owner, a clear status and a decision that can be explained.</Card>
+            <Card icon="target" title="Our mission">To help organizations complete verification, legal scrutiny and related work faster and more consistently, by combining configurable workflows with responsible AI around the systems they already use.</Card>
           </div>
         </div>
       </section>
@@ -40,8 +40,8 @@ export default function AboutView() {
               <tbody>
                 <tr><td>Work alongside, never replace</td><td>The system of record remains the source of truth.</td></tr>
                 <tr><td>Data stays with the institution</td><td>AI runs where the lender controls it.</td></tr>
-                <tr><td>People stay accountable</td><td>Valuers, advocates and credit teams make the decisions.</td></tr>
-                <tr><td>Focus before breadth</td><td>We go deep in home lending before widening.</td></tr>
+                <tr><td>People stay accountable</td><td>Valuers, advocates and decision-makers stay in charge.</td></tr>
+                <tr><td>Focus before breadth</td><td>We go deep in one domain, home lending, before widening.</td></tr>
                 <tr><td>Every action is traceable</td><td>Decisions should stand up to review.</td></tr>
               </tbody>
             </table>

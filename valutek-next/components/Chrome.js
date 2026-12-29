@@ -2,11 +2,11 @@
 import { openDemo, closeDemo } from './demo';
 
 export const NAV = [
-  { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
-  { href: '/product', label: 'Product' },
+  { href: '/product', label: 'Products' },
   { href: '/who-we-serve', label: 'Who We Serve' },
   { href: '/security', label: 'Security & Compliance' },
+  { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -51,14 +51,15 @@ export function Footer() {
             <img src="/logo new.png" alt="Valutek" />
             <img src="/logo-text-footer.png" alt="Valutek" className="logo-wordmark" />
           </a>
-          <p className="footer-tagline"><b>Valutek</b>: Workflow and intelligence for lending operations.</p>
+          <p className="footer-tagline"><b>Valutek</b>: Agentic intelligence and workflow for high-stakes industries.</p>
         </div>
         <div className="footer-nav">
           <h4>Company</h4>
           <a href="/about">About</a>
-          <a href="/product">Product</a>
+          <a href="/product">Products</a>
           <a href="/who-we-serve">Who We Serve</a>
           <a href="/security">Security</a>
+          <a href="/blog">Blog</a>
           <a href="/contact">Contact</a>
         </div>
         <div className="footer-social">

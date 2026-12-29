@@ -1,13 +1,14 @@
 "use client";
 import PageScripts from '../components/PageScripts';
 import { openDemo, goProduct } from '../components/demo';
-import { Nav, Footer, CtaBand, DemoModal, FlowSteps } from '../components/Chrome';
+import { Nav, Footer, CtaBand, DemoModal } from '../components/Chrome';
 
 const SCRIPTS = [
   "https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js",
   "/js/site.js",
   "/js/send.js",
   "/js/hero-chips.js",
+  "/js/blog-feed-home.js",
   "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
   "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js",
   "/js/footer-reveal.js",
@@ -22,23 +23,23 @@ const LOGOS = [
   { src: "/mahindra-home-finance.png", alt: "Mahindra Home Finance", h: "40px" },
 ];
 
-const PROBLEMS = [
-  ["Slow turnaround", "Allocating and chasing valuers and advocates takes repeated follow-ups."],
-  ["Uneven standards", "Two advocates can apply two different checklists to the same kind of case."],
-  ["Limited visibility", "Stalled files and rework are noticed late."],
-  ["Repeated data entry", "The same property details are typed in at several stages."],
+const ACHIEVE = [
+  ["Move files faster", "Assign, track and approve cases in one configurable workflow, with far fewer chasing calls."],
+  ["Apply consistent standards", "Give every valuer, advocate and reviewer the same forms, checklists and report formats."],
+  ["See every file clearly", "Know where each case stands, who owns it and what is holding it up."],
+  ["Protect your data", "Keep AI processing on your own infrastructure, with protected APIs and human sign-off."],
 ];
-const DOES = [
-  ["Orchestrate", "Assign, track and approve cases in one configurable workflow."],
-  ["Assist", "Give reviewers AI-generated reference points, with people making every decision."],
-  ["Integrate", "Connect to your Loan Origination System (LOS) through APIs."],
-  ["Protect", "Keep AI processing on your own infrastructure, with protected APIs."],
+const EXPERTISE = [
+  ["Workflow orchestration", "Configurable roles, statuses, forms and approvals that run cases from request to decision."],
+  ["AI assistance for reviewers", "Reference points that give valuers, advocates and credit teams a second point of view. People make every decision."],
+  ["Integration without replacement", "Connects to your existing systems through APIs, such as your LOS, CBS and CRM. Nothing has to be ripped out."],
+  ["Property valuation and legal scrutiny", "Where we began: the two checks behind every secured home loan. Is the title clear, and is the value fair."],
+  ["Secure, regulation-aware AI", "Designed with RBI, DPDP, CERSAI and SARFAESI requirements in view, with data and models under your control."],
 ];
-const WHY = [
-  ["No rip-and-replace.", "Your CBS, LOS and CRM stay as they are."],
-  ["Built for Indian lending.", "Designed with RBI, DPDP, CERSAI and SARFAESI requirements in view."],
-  ["Your data, your control.", "You choose the data sources and the AI model."],
-  ["Humans decide.", "AI supports the reviewer. It never approves a case."],
+const STRENGTHS = [
+  ["Depth before breadth", "We go deep in one domain at a time, starting with home lending, its regulations, branches and empanelled partners."],
+  ["Work alongside, never replace", "The system of record remains the source of truth. We add the system of action beside it."],
+  ["People stay accountable", "AI supports the reviewer. It never approves a case, and every action is traceable."],
 ];
 
 const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
@@ -46,7 +47,7 @@ const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLin
 export default function HomeView() {
   return (
     <>
-      <Nav active="/" />
+      <Nav active="" />
       <section id="home" className="hero">
         <div className="container hero-content">
           <div className="hero-text">
@@ -56,7 +57,7 @@ export default function HomeView() {
             <p className="fade-in-up delay-1">Valutek AI researches, engineers, and operates the next generation of autonomous infrastructure. We specialize in building secure, high-stakes intelligence systems for property valuation and legal scrutiny that power modern industry.</p>
             <div className="hero-cta fade-in-up delay-2">
               <button onClick={openDemo} className="btn btn-primary btn-large">Request a Demo</button>
-              <button onClick={goProduct} className="btn btn-outline btn-large">Explore ValuCore360</button>
+              <button onClick={goProduct} className="btn btn-outline btn-large">Explore Our Products</button>
             </div>
           </div>
           <div className="hero-visual fade-in">
@@ -128,12 +129,38 @@ export default function HomeView() {
       <section className="ed-section">
         <div className="container ed-split">
           <div className="ed-lead reveal">
-            <span className="ed-eyebrow">The problem</span>
-            <h2>Your core systems record the loan. Who runs the work around it?</h2>
-            <p>Valuers, advocates, branches and credit teams often coordinate over phone, messaging apps and spreadsheets.</p>
+            <span className="ed-eyebrow">Industry overview</span>
+            <h2>Intelligent systems for high-stakes industries</h2>
+          </div>
+          <div className="ed-prose reveal">
+            <p>Core systems record the business. But the work around them, from verification and legal scrutiny to the follow-ups in between, still runs on phone calls, messaging apps and spreadsheets.</p>
+            <p>Valutek AI researches, engineers and operates workflow and AI systems for regulated, high-stakes industries, so every file has an owner, a clear status and a decision that can be explained. We began with property valuation and legal scrutiny for banks, NBFCs and Housing Finance Companies, and we are building outward from there.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed-dark">
+        <div className="container">
+          <div className="ed-head reveal">
+            <span className="ed-eyebrow light">Partner with us to</span>
+            <h2>What we help you achieve</h2>
+          </div>
+          <div className="ed-cols">
+            {ACHIEVE.map(([t, d]) => (
+              <div key={t} className="ed-col reveal"><h3>{t}</h3><p>{d}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ed-section">
+        <div className="container ed-split">
+          <div className="ed-lead reveal">
+            <span className="ed-eyebrow">Our expertise</span>
+            <h2>Tailored solutions for complex operations</h2>
           </div>
           <ol className="ed-rows">
-            {PROBLEMS.map(([t, d], i) => (
+            {EXPERTISE.map(([t, d], i) => (
               <li key={t} className="ed-row reveal">
                 <span className="ed-num">{String(i + 1).padStart(2, "0")}</span>
                 <div><h3>{t}</h3><p>{d}</p></div>
@@ -143,34 +170,42 @@ export default function HomeView() {
         </div>
       </section>
 
-      <section className="ed-dark">
+      <section className="ed-section ed-band">
         <div className="container">
           <div className="ed-head reveal">
-            <span className="ed-eyebrow light">What we do</span>
-            <h2>A system of action beside your system of record</h2>
-          </div>
-          <FlowSteps dark steps={DOES.map(([t, d]) => ({ t, d }))} />
-        </div>
-      </section>
-
-      <section className="ed-section">
-        <div className="container ed-split">
-          <div className="ed-lead reveal">
             <span className="ed-eyebrow">Why Valutek</span>
-            <h2>Built to sit beside the systems you trust</h2>
+            <h2>Why organizations choose us</h2>
           </div>
-          <ul className="ed-why">
-            {WHY.map(([t, d]) => (
-              <li key={t} className="reveal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-                <div><b>{t}</b> {d}</div>
-              </li>
+          <div className="ed-cols light three">
+            {STRENGTHS.map(([t, d]) => (
+              <div key={t} className="ed-col reveal"><h3>{t}</h3><p>{d}</p></div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      <CtaBand />
+      <section id="blog" className="blog-section bg-light">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="badge">Resources</span>
+            <h2 className="section-title">Latest from our Blog</h2>
+            <p className="section-subtitle">Insights, updates and news from Valutek.</p>
+          </div>
+          <div id="blog-posts-container" className="blog-grid">
+            {[0, 1, 2].map((k) => (
+              <div key={k} className="blog-card blog-skeleton" aria-hidden="true">
+                <div className="sk sk-img"></div><div className="sk sk-line sk-w40"></div><div className="sk sk-line sk-title"></div>
+                <div className="sk sk-line"></div><div className="sk sk-line sk-w70"></div><div className="sk sk-btn"></div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center" style={{ marginTop: "2rem" }}>
+            <a href="/blog" className="btn btn-primary btn-all-insights">See all insights</a>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand title="Let's talk about your operations" />
       <Footer />
       <DemoModal />
       <PageScripts scripts={SCRIPTS} />

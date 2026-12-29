@@ -1,8 +1,8 @@
 import HomeView from '../views/HomeView';
 
 export const metadata = {
-  title: "Valutek | Workflow and AI for Home Lending",
-  description: "Valutek helps banks, NBFCs and housing finance companies run property valuation and legal scrutiny faster and with more control, without replacing core systems.",
+  title: "Valutek | Agentic Intelligence and Workflow for High-Stakes Industries",
+  description: "Valutek AI builds secure workflow and agentic AI systems for high-stakes, regulated industries, starting with property valuation and legal scrutiny, without replacing your core systems.",
 };
 
 export default function Page() {

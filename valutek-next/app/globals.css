@@ -2010,7 +2010,7 @@ section[id] { scroll-margin-top: 90px; }
 /* Paper-plane submit pill */
 .send-pill {
     position: relative; display: flex; align-items: center; justify-content: flex-start;
-    width: 100%; margin: .25rem auto 0; height: 56px; padding: 0 6px 0 1.5rem;
+    width: 230px; max-width: 100%; margin: .25rem auto 0; height: 52px; padding: 0 6px 0 1.4rem;
     border: 1px solid #2563eb; border-radius: 999px; cursor: pointer;
     background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff;
     font: 700 1rem/1 inherit; font-family: inherit; overflow: hidden;
@@ -2038,7 +2038,7 @@ section[id] { scroll-margin-top: 90px; }
     18% { opacity: 1; }
     100% { opacity: 0; transform: translate(240%,-190%) scale(1.15) rotate(12deg); }
 }
-.send-pill.sent { width: 56px; padding: 0; background: #16a34a; border-color: #16a34a; box-shadow: 0 8px 24px rgba(22,163,74,.3); }
+.send-pill.sent { width: 52px; padding: 0; background: #16a34a; border-color: #16a34a; box-shadow: 0 8px 24px rgba(22,163,74,.3); }
 .send-pill.sent .send-btn { background: rgba(255,255,255,.2); color: #fff; right: 5px; }
 .send-pill.sent .ic-plane { opacity: 0; transform: scale(.4) rotate(50deg); }
 .send-pill.sent .ic-tick { opacity: 1; transform: scale(1) rotate(0); }
@@ -2613,3 +2613,13 @@ html, body { background: #F8FAFC !important; }
 .logo-track .trust-logo img:hover { filter: none; transform: scale(1.06); }
 @keyframes logoScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logo-marquee { overflow-x: auto; } }
+
+/* ===== Home: company sections ===== */
+.ed-prose p { color: #475569; font-size: 1.15rem; line-height: 1.8; margin-bottom: 1.25rem; max-width: 620px; }
+.ed-band { background: #F0F5FF !important; background-image: none !important; }
+.ed-cols.light .ed-col { border-top-color: #BFD3F5; }
+.ed-cols.light .ed-col:hover { border-top-color: #2563EB; }
+.ed-cols.light .ed-col h3 { color: #0F172A; }
+.ed-cols.light .ed-col p { color: #475569; }
+.ed-cols.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1023px) { .ed-cols.three { grid-template-columns: 1fr; } }
