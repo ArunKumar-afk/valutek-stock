@@ -2,7 +2,6 @@
 import { openDemo, closeDemo } from './demo';
 
 export const NAV = [
-  { href: '/about', label: 'About' },
   { href: '/product', label: 'Products' },
   { href: '/who-we-serve', label: 'Who We Serve' },
   { href: '/security', label: 'Security & Compliance' },
@@ -55,7 +54,6 @@ export function Footer() {
         </div>
         <div className="footer-nav">
           <h4>Company</h4>
-          <a href="/about">About</a>
           <a href="/product">Products</a>
           <a href="/who-we-serve">Who We Serve</a>
           <a href="/security">Security</a>
@@ -69,7 +67,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container">
-        <div className="footer-bottom"><p>© 2027 Valutek. All rights reserved.</p></div>
+        <div className="footer-bottom"><p>© 2026 Valutek. All rights reserved.</p></div>
       </div>
     </footer>
   );

@@ -1,36 +1,83 @@
 "use client";
 import PageScripts from '../components/PageScripts';
-import { Nav, Footer, CtaBand, DemoModal, Card, PageHero, Icon } from '../components/Chrome';
+import { openDemo } from '../components/demo';
+import { Nav, Footer, CtaBand, DemoModal } from '../components/Chrome';
 
 const SCRIPTS = ["/js/site.js", "/js/send.js",
   "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
   "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js",
   "/js/footer-reveal.js", "/js/smooth.js"];
 
+const SAFE = [
+  ["AI on your infrastructure", "AI processing stays on your infrastructure."],
+  ["Your own language model", "You choose and control the model."],
+  ["Masked personal data", "Personal data is masked before AI processing."],
+  ["Role-based access", "Access by role, including state and branch visibility."],
+  ["Approved data sources", "Only data sources approved by your institution."],
+  ["Human sign-off", "People sign off on valuation and legal opinions."],
+  ["Protected APIs", "The APIs that connect ValuCore360 to your LOS and other systems are protected too, so integration does not open a new way in."],
+];
+
 export default function SecurityView() {
   return (
     <>
       <Nav active="/security" />
-      <PageHero badge="Security & Compliance" title="Your data stays under your control" />
-
-      <section className="about-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <h2 className="section-title">How we protect it</h2>
+      <section className="sc-hero">
+        <div className="container sc-hero-grid">
+          <div className="fade-in-up">
+            <span className="badge">Security &amp; Compliance</span>
+            <h1>Your data stays under your control</h1>
+            <p>AI runs on your infrastructure, with your model and your approved data sources. People make every decision.</p>
+            <button onClick={openDemo} className="btn btn-primary btn-large">Request a Demo</button>
           </div>
-          <div className="about-grid g3">
-            <Card icon="lock" title="AI on your infrastructure">AI processing on your infrastructure.</Card>
-            <Card icon="spark" title="Your own language model">Your own language model.</Card>
-            <Card icon="eye" title="Masked personal data">Personal data masked before AI processing.</Card>
-            <Card icon="user" title="Role-based access">Role-based access, including state and branch visibility.</Card>
-            <Card icon="plug" title="Approved data sources">Data sources approved by your institution.</Card>
-            <Card icon="shield" title="Human sign-off">Human sign-off on valuation and legal opinions.</Card>
-            <div className="about-card reveal sec-wide"><div className="about-ic"><Icon name="lock" /></div><div><h3>Protected APIs</h3><p>The APIs that connect ValuCore360 to your LOS and other systems are protected too, so integration does not open a new way in.</p></div></div>
+          <div className="sc-diagram reveal" aria-label="How data flows inside your infrastructure">
+            <div className="sc-out"><span>Your LOS and core systems</span></div>
+            <div className="sc-link"><i></i><b>Protected APIs</b><i></i></div>
+            <div className="sc-box">
+              <span className="sc-box-tag">Your infrastructure</span>
+              <ol>
+                <li><em>1</em><div><b>Approved data sources</b><small>Only what your institution allows</small></div></li>
+                <li><em>2</em><div><b>Personal data masked</b><small>Before any AI processing</small></div></li>
+                <li><em>3</em><div><b>Your language model</b><small>AI agents run on your side</small></div></li>
+              </ol>
+              <div className="sc-access">Role-based access, including state and branch visibility</div>
+            </div>
+            <div className="sc-link"><i></i><b>Reference points only</b><i></i></div>
+            <div className="sc-out sc-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span>Human sign-off on every opinion</span></div>
           </div>
         </div>
       </section>
 
-      <section className="about-section about-band">
+      <section className="ed-dark">
+        <div className="container">
+          <div className="ed-head reveal"><span className="ed-eyebrow light">The principle</span><h2>Three things stay with you</h2></div>
+          <div className="ed-cols three">
+            <div className="ed-col reveal"><h3>The infrastructure</h3><p>AI processing runs where you run everything else.</p></div>
+            <div className="ed-col reveal"><h3>The model</h3><p>Use your own language model, large or small.</p></div>
+            <div className="ed-col reveal"><h3>The decision</h3><p>AI gives references. Your people sign off.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed-section">
+        <div className="container ed-split">
+          <div className="ed-lead reveal">
+            <span className="ed-eyebrow">In detail</span>
+            <h2>Seven safeguards, built into the design</h2>
+            <p>Security is part of how ValuCore360 is built, not an add-on.</p>
+          </div>
+          <ol className="ed-rows">
+            {SAFE.map(([t, d], i) => (
+              <li key={t} className="ed-row reveal">
+                <span className="ed-num">{String(i + 1).padStart(2, '0')}</span>
+                <div><h3>{t}</h3><p>{d}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="about-section ed-band">
         <div className="container">
           <div className="section-header text-center">
             <span className="badge">Regulation</span>

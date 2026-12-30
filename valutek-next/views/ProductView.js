@@ -1,11 +1,13 @@
 "use client";
 import PageScripts from '../components/PageScripts';
 import { openDemo } from '../components/demo';
-import { Nav, Footer, CtaBand, DemoModal, Card, FlowSteps } from '../components/Chrome';
+import HeroStack from '../components/HeroStack';
+import { Nav, Footer, CtaBand, DemoModal, FlowSteps } from '../components/Chrome';
 
 const SCRIPTS = [
   "https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js",
   "/js/site.js",
+  "/js/hero-chips.js",
   "/js/laptop-tilt.js",
   "/js/send.js",
   "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
@@ -36,13 +38,12 @@ const WHY = [
 
 const List = ({ items }) => <ul className="vt-list">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 
-const Soon = ({ title, items }) => (
-  <div className="about-card reveal">
-    <span className="vt-soon">Coming soon</span>
-    <h3>{title}</h3>
-    <List items={items} />
-  </div>
-);
+const SOON = [
+  ["Smarter valuation", ['Indicative value range ready before the site visit', "Automatic check of the valuer's report against that range", 'Fast-track route for in-range reports, senior review for outliers']],
+  ["Legal AI Agent", ['Retrieves land and registration records from configured sources', 'Drafts the chain of title and flags gaps', 'Checks it against your checklist', 'The advocate reviews, edits and signs']],
+  ["Exceptions under control", ['Title defect recorded, query raised, owner and due date assigned', 'Service-level clocks and automatic escalation', 'No approval while a query is open', 'Exception dashboard and a tamper-evident audit trail']],
+  ["More ways to work", ['Rule-based assignment of valuers and advocates', 'Mobile site-visit capture', 'Self-service workflow configuration with maker-checker approval', 'Valuer and advocate scorecards']],
+];
 
 const FAQ = [
   ['Do we need to replace our LOS or core banking system?', 'No. ValuCore360 works alongside them.'],
@@ -68,9 +69,7 @@ export default function ProductView() {
             </div>
           </div>
           <div className="hero-visual fade-in">
-            <div className="visual-container">
-              <img src="/MOCK NEW.png" alt="ValuCore360 platform" className="hero-image" />
-            </div>
+            <HeroStack />
           </div>
         </div>
       </section>
@@ -138,39 +137,35 @@ export default function ProductView() {
         </div>
       </section>
 
-      <section className="about-section about-band">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="badge">Available today</span>
-            <h2 className="section-title">What you can use now</h2>
+      <section className="ed-section ed-band">
+        <div className="container ed-split">
+          <div className="ed-lead reveal">
+            <span className="ed-eyebrow">Available today</span>
+            <h2>What you can use now</h2>
           </div>
-          <div className="about-grid g2">
-            <Card icon="gear" title="Configurable roles and forms">Set up roles, statuses, report forms, and state and branch access to match how you work.</Card>
-            <Card icon="target" title="Automated Valuation Agent">A reference value for the technical team and Credit Officer at the time of approval. It is a second point of view, not a replacement for the valuer.</Card>
-          </div>
-          <div className="about-card reveal" style={{ marginTop: '1.5rem' }}>
-            <h3>Your AI, your pipeline</h3>
-            <List items={[
+          <ol className="ed-rows">
+            <li className="ed-row reveal"><span className="ed-num">01</span><div><h3>Configurable roles and forms</h3><p>Set up roles, statuses, report forms, and state and branch access to match how you work.</p></div></li>
+            <li className="ed-row reveal"><span className="ed-num">02</span><div><h3>Automated Valuation Agent</h3><p>A reference value for the technical team and Credit Officer at the time of approval. It is a second point of view, not a replacement for the valuer.</p></div></li>
+            <li className="ed-row reveal"><span className="ed-num">03</span><div><h3>Your AI, your pipeline</h3><List items={[
               'Connect your own data sources, with optional Kafka, AWS S3 and CSV connectors',
               'Use your own large or small language model',
               'Build AI agents for dashboards, analysis and early alerts',
-            ]} />
-          </div>
+            ]} /></div></li>
+          </ol>
         </div>
       </section>
 
-      <section className="about-section">
-        <div className="container">
-          <div className="section-header text-center">
-            <span className="badge">Coming soon</span>
-            <h2 className="section-title">What we are building next</h2>
+      <section className="ed-section">
+        <div className="container ed-split">
+          <div className="ed-lead reveal">
+            <span className="ed-eyebrow">Coming soon</span>
+            <h2>What we are building next</h2>
           </div>
-          <div className="about-grid g2">
-            <Soon title="Smarter valuation" items={['Indicative value range ready before the site visit', "Automatic check of the valuer's report against that range", 'Fast-track route for in-range reports, senior review for outliers']} />
-            <Soon title="Legal AI Agent" items={['Retrieves land and registration records from configured sources', 'Drafts the chain of title and flags gaps', 'Checks it against your checklist', 'The advocate reviews, edits and signs']} />
-            <Soon title="Exceptions under control" items={['Title defect recorded, query raised, owner and due date assigned', 'Service-level clocks and automatic escalation', 'No approval while a query is open', 'Exception dashboard and a tamper-evident audit trail']} />
-            <Soon title="More ways to work" items={['Rule-based assignment of valuers and advocates', 'Mobile site-visit capture', 'Self-service workflow configuration with maker-checker approval', 'Valuer and advocate scorecards']} />
-          </div>
+          <ol className="ed-rows">
+            {SOON.map(([t, items], i) => (
+              <li key={t} className="ed-row reveal"><span className="ed-num">{String(i + 1).padStart(2, '0')}</span><div><h3>{t}</h3><List items={items} /></div></li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -230,6 +225,18 @@ export default function ProductView() {
                 <div className="faq-panel"><p>{a}</p></div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-section laptop-section">
+        <div className="container text-center">
+          <span className="badge">See it in action</span>
+          <h2 className="section-title">ValuCore360 platform</h2>
+          <div className="hero-visual">
+            <div className="visual-container">
+              <img src="/MOCK NEW.png" alt="ValuCore360 platform" className="hero-image" />
+            </div>
           </div>
         </div>
       </section>

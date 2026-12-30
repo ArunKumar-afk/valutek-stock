@@ -1,6 +1,6 @@
 // 3D laptop: the mockup turns toward the cursor, with a moving glare and shadow.
 (function () {
-  var wrap = document.querySelector('.hero-visual .visual-container');
+  var wrap = document.querySelector('.hero-visual .visual-container:not(.stk)');
   var img = wrap && wrap.querySelector('.hero-image');
   if (!img) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

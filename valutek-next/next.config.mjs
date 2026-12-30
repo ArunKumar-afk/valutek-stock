@@ -7,10 +7,13 @@ const nextConfig = {
   ...(isExport ? { output: 'export' } : {}),
   // Old static URLs (about.html ...) are real files in the static export, so rewrites are only needed for the server build.
   ...(isExport ? {} : {
+    async redirects() {
+      return [{ source: '/about', destination: '/#about', permanent: true }, { source: '/about.html', destination: '/#about', permanent: true }];
+    },
     async rewrites() {
       return [
         { source: '/index.html', destination: '/' },
-        { source: '/:page(about|product|contact|who-we-serve|security|blog|blog-post).html', destination: '/:page' },
+        { source: '/:page(product|contact|who-we-serve|security|blog|blog-post).html', destination: '/:page' },
       ];
     },
   }),

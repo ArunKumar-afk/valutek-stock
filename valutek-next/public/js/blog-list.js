@@ -1,154 +1,65 @@
-// Blog list: loads posts from the Blogger feed, paginated.
+// Blog list: Featured + What's New + Explore More (filter + pagination), from the Blogger feed.
 window.__onReady(function () {
-            // 6. Dynamic Blog Feed loading & styling (Paginated)
-            let currentPage = 1;
-            const postsPerPage = 6;
-            let allEntries = [];
-
-            window.renderBlogPosts = function(data) {
-                allEntries = data.feed.entry || [];
-                // Only render if we have data
-                if (allEntries.length > 0) {
-                    renderPage(1, false);
-                } else {
-                     const container = document.getElementById('blog-posts-container');
-                     if(container) container.innerHTML = `
-                        <div class="blog-card blog-skeleton" aria-hidden="true"><div class="sk sk-img"></div><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line sk-w70"></div><div class="sk sk-btn"></div></div><div class="blog-card blog-skeleton" aria-hidden="true"><div class="sk sk-img"></div><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line sk-w70"></div><div class="sk sk-btn"></div></div><div class="blog-card blog-skeleton" aria-hidden="true"><div class="sk sk-img"></div><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line sk-w70"></div><div class="sk sk-btn"></div></div>`;
-                }
-            };
-
-            function renderPage(page, scroll = true) {
-                currentPage = page;
-                const container = document.getElementById('blog-posts-container');
-                if (!container) return;
-                
-                // Keep the observer unobserving elements since we're replacing them
-                container.innerHTML = '';
-
-                const startIndex = (page - 1) * postsPerPage;
-                const endIndex = startIndex + postsPerPage;
-                const currentEntries = allEntries.slice(startIndex, endIndex);
-
-                currentEntries.forEach((entry, index) => {
-                    const title = entry.title.$t;
-                    const content = entry.content ? entry.content.$t : "";
-                    
-                    // Always show ValuTek AI as author
-                    let author = "ValuTek AI";
-
-                    const linkObj = entry.link ? entry.link.find(l => l.rel === 'alternate') : null;
-                    const fallbackLink = linkObj ? linkObj.href : "#";
-
-                    let postId = "";
-                    try {
-                        const idMatch = entry.id.$t.match(/\.post-(\d+)/);
-                        if (idMatch) postId = idMatch[1];
-                    } catch (e) {}
-
-                    const link = postId ? `/blog-post?id=${postId}` : fallbackLink;
-
-                    let imageUrl = '';
-                    if (entry.media$thumbnail) {
-                        imageUrl = entry.media$thumbnail.url.replace(/\/s72-c([-a-zA-Z0-9_]*)\//, '/s640/');
-                    }
-                    if (!imageUrl || imageUrl.indexOf('img1.blogblog.com') > -1) {
-                         const tempDiv = document.createElement('div');
-                         tempDiv.innerHTML = content;
-                         const img = tempDiv.querySelector('img');
-                         imageUrl = img ? img.src : 'logo.png'; 
-                    }
-
-                    const tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = content;
-                    let text = tempDiv.textContent || tempDiv.innerText || "";
-                    text = text.replace(/\s+/g, ' ').trim();
-                    const excerpt = text.length > 120 ? text.substring(0, 120) + '...' : text;
-
-                    let publishDate = '';
-                    if(entry.published && entry.published.$t) {
-                        const d = new Date(entry.published.$t);
-                        publishDate = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                    }
-
-                    const card = document.createElement('div');
-                    card.className = 'blog-card visible'; // Add visible right away to prevent invisible items
-                    card.innerHTML = `
-                        <div class="blog-card-image">
-                            <img src="${imageUrl}" alt="${title}">
-                        </div>
-                        <div class="blog-card-content">
-                            <div class="blog-meta" style="display: flex; justify-content: space-between; align-items: center;"><span class="blog-card-author">${author.toUpperCase()}</span><span class="blog-card-date" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">${publishDate}</span></div>
-                            <h3 class="blog-card-title">${title}</h3>
-                            <p class="blog-card-excerpt">${excerpt}</p>
-                            <a href="${link}" class="btn-blog-action">
-                                Read full article 
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-top: 1px;">
-                                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                                    <polyline points="7 7 17 7 17 17"></polyline>
-                                </svg>
-                            </a>
-                        </div>
-                    `;
-                    // Very light staggered entrance
-                    card.style.animation = `fadeInUp 0.5s ease forwards ${index * 0.05}s`;
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(15px)';
-                    
-                    container.appendChild(card);
-                });
-                
-                renderPagination();
-                if (scroll) {
-                    const rect = document.getElementById('blog').getBoundingClientRect();
-                    window.scrollTo({ top: window.scrollY + rect.top - 80, behavior: 'smooth' });
-                }
-            }
-
-            function renderPagination() {
-                const totalPages = Math.ceil(allEntries.length / postsPerPage);
-                const paginationControls = document.getElementById('pagination-controls');
-                if (!paginationControls) return;
-                
-                paginationControls.innerHTML = '';
-                paginationControls.style.display = 'flex';
-                paginationControls.style.justifyContent = 'center';
-                paginationControls.style.gap = '0.5rem';
-                paginationControls.style.flexWrap = 'wrap';
-                
-                if (totalPages <= 1) return;
-                
-                if (currentPage > 1) {
-                    const prevBtn = document.createElement('button');
-                    prevBtn.className = 'btn btn-outline';
-                    prevBtn.style.padding = '0.5rem 1.25rem';
-                    prevBtn.style.minWidth = 'auto';
-                    prevBtn.textContent = 'Previous';
-                    prevBtn.onclick = () => renderPage(currentPage - 1);
-                    paginationControls.appendChild(prevBtn);
-                }
-                
-                for(let i = 1; i <= totalPages; i++) {
-                    const pageBtn = document.createElement('button');
-                    pageBtn.className = i === currentPage ? 'btn btn-primary' : 'btn btn-outline';
-                    pageBtn.style.padding = '0.5rem 1.25rem';
-                    pageBtn.style.minWidth = 'auto';
-                    pageBtn.textContent = i;
-                    pageBtn.onclick = () => renderPage(i);
-                    paginationControls.appendChild(pageBtn);
-                }
-                
-                if (currentPage < totalPages) {
-                    const nextBtn = document.createElement('button');
-                    nextBtn.className = 'btn btn-outline';
-                    nextBtn.style.padding = '0.5rem 1.25rem';
-                    nextBtn.style.minWidth = 'auto';
-                    nextBtn.textContent = 'Next';
-                    nextBtn.onclick = () => renderPage(currentPage + 1);
-                    paginationControls.appendChild(nextBtn);
-                }
-            }
-
-            const script = document.createElement('script');
-            script.src = 'https://valutekai.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=50&callback=renderBlogPosts';
-            document.body.appendChild(script);
-        });
+  var PER_PAGE = 6, page = 1, entries = [], posts = [], filter = '';
+  function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+  function parse(e){
+    var content = e.content ? e.content.$t : '';
+    var tmp = document.createElement('div'); tmp.innerHTML = content;
+    var text = (tmp.textContent || '').replace(/\s+/g,' ').trim();
+    var id=''; try { var m=e.id.$t.match(/\.post-(\d+)/); if(m) id=m[1]; } catch(x){}
+    var alt = e.link ? e.link.find(function(l){return l.rel==='alternate';}) : null;
+    var img = '';
+    if (e.media$thumbnail) img = e.media$thumbnail.url.replace(/\/s72-c([-a-zA-Z0-9_]*)\//,'/s640/');
+    if (!img || img.indexOf('img1.blogblog.com')>-1) { var i=tmp.querySelector('img'); img = i ? i.src : '/logo.png'; }
+    var date=''; if (e.published) date = new Date(e.published.$t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    return {
+      title: e.title.$t, text: text,
+      excerpt: text.length>140 ? text.substring(0,140)+'...' : text,
+      link: id ? '/blog-post?id='+id : (alt ? alt.href : '#'),
+      img: img, date: date,
+      read: Math.max(1, Math.round(text.split(' ').length/200)) + ' min read',
+      tag: (e.category && e.category[0]) ? e.category[0].term : 'Insights'
+    };
+  }
+  function featured(p){
+    return '<a class="bl-feat" href="'+p.link+'"><div class="bl-feat-img"><img src="'+p.img+'" alt="'+esc(p.title)+'"></div><span class="bl-tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p><small>'+p.date+' <i></i> '+p.read+'</small></a>';
+  }
+  function row(p){
+    return '<a class="bl-row" href="'+p.link+'"><span class="bl-tag">'+esc(p.tag)+'</span><h4>'+esc(p.title)+'</h4><p>'+esc(p.excerpt)+'</p><small>'+p.date+' <i></i> '+p.read+'</small></a>';
+  }
+  function card(p){
+    return '<a class="bl-card" href="'+p.link+'"><div class="bl-card-img"><img src="'+p.img+'" alt="'+esc(p.title)+'" loading="lazy"></div><span class="bl-tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><small>'+p.date+' <i></i> '+p.read+'</small></a>';
+  }
+  function renderTop(){
+    var f = document.getElementById('bl-featured'), n = document.getElementById('bl-new');
+    if (f) { f.className=''; f.innerHTML = posts[0] ? featured(posts[0]) : ''; }
+    if (n) n.innerHTML = posts.length>1 ? posts.slice(1,4).map(row).join('') : '<div class="bl-soon">More insights on lending, valuation and AI are on the way. Check back soon.</div>';
+  }
+  function renderGrid(scroll){
+    var list = filter ? posts.filter(function(p){return p.tag===filter;}) : posts;
+    var c = document.getElementById('blog-posts-container'); if(!c) return;
+    var start=(page-1)*PER_PAGE;
+    c.innerHTML = list.slice(start,start+PER_PAGE).map(card).join('') || '<p style="color:#64748b">No posts yet.</p>';
+    var pg = document.getElementById('pagination-controls'); pg.innerHTML='';
+    var total = Math.ceil(list.length/PER_PAGE);
+    if (total>1) for (var i=1;i<=total;i++){
+      var b=document.createElement('button'); b.textContent=i; b.className='bl-pg'+(i===page?' on':'');
+      (function(i){ b.onclick=function(){ page=i; renderGrid(true); }; })(i);
+      pg.appendChild(b);
+    }
+    if (scroll) { var r=c.getBoundingClientRect(); window.scrollTo({top: window.scrollY + r.top - 160, behavior:'smooth'}); }
+  }
+  window.renderBlogPosts = function(data){
+    entries = data.feed.entry || [];
+    posts = entries.map(parse);
+    renderTop();
+    var sel = document.getElementById('bl-filter');
+    var tags = []; posts.forEach(function(p){ if(tags.indexOf(p.tag)<0) tags.push(p.tag); });
+    tags.forEach(function(t){ var o=document.createElement('option'); o.value=t; o.textContent=t; sel.appendChild(o); });
+    sel.onchange = function(){ filter=sel.value; page=1; renderGrid(false); };
+    renderGrid(false);
+  };
+  var s = document.createElement('script');
+  s.src = 'https://valutekai.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=50&callback=renderBlogPosts';
+  document.body.appendChild(s);
+});

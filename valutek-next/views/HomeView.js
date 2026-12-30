@@ -1,13 +1,13 @@
 "use client";
 import PageScripts from '../components/PageScripts';
 import { openDemo, goProduct } from '../components/demo';
+// hero visual: AI + legal image
 import { Nav, Footer, CtaBand, DemoModal } from '../components/Chrome';
 
 const SCRIPTS = [
   "https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js",
   "/js/site.js",
   "/js/send.js",
-  "/js/hero-chips.js",
   "/js/blog-feed-home.js",
   "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
   "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js",
@@ -36,13 +36,18 @@ const EXPERTISE = [
   ["Property valuation and legal scrutiny", "Where we began: the two checks behind every secured home loan. Is the title clear, and is the value fair."],
   ["Secure, regulation-aware AI", "Designed with RBI, DPDP, CERSAI and SARFAESI requirements in view, with data and models under your control."],
 ];
+const PRINCIPLES = [
+  ["Work alongside, never replace", "The system of record remains the source of truth."],
+  ["Data stays with the institution", "AI runs where the organization controls it."],
+  ["People stay accountable", "Valuers, advocates and decision-makers stay in charge."],
+  ["Focus before breadth", "We go deep in one domain, home lending, before widening."],
+  ["Every action is traceable", "Decisions should stand up to review."],
+];
 const STRENGTHS = [
   ["Depth before breadth", "We go deep in one domain at a time, starting with home lending, its regulations, branches and empanelled partners."],
   ["Work alongside, never replace", "The system of record remains the source of truth. We add the system of action beside it."],
   ["People stay accountable", "AI supports the reviewer. It never approves a case, and every action is traceable."],
 ];
-
-const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
 
 export default function HomeView() {
   return (
@@ -61,50 +66,7 @@ export default function HomeView() {
             </div>
           </div>
           <div className="hero-visual fade-in">
-            <div className="visual-container stk">
-              <div className="stk-orbit"></div>
-              <div className="stk-scene">
-                <i className="stk-plate p6"></i>
-                <i tabIndex="0" aria-label="Enterprise Infrastructure" className="stk-plate layer k-infra p5"></i>
-                <i tabIndex="0" aria-label="Data & Integrations" className="stk-plate layer k-data p4"></i>
-                <i tabIndex="0" aria-label="Configurable Workflow" className="stk-plate layer k-flow p3"></i>
-                <i tabIndex="0" aria-label="Intelligence Layer" className="stk-plate layer k-agentic p2"></i>
-                <i className="stk-plate p1"></i>
-              </div>
-              <img className="stk-logo" src="/logo new.png" alt="" />
-              <div className="stk-label layer k-agentic">
-                <svg viewBox="0 0 24 24" {...stroke}><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /></svg>
-                <span>Intelligence Layer</span>
-              </div>
-              <div className="stk-label layer k-flow">
-                <svg viewBox="0 0 24 24" {...stroke}><path d="M12 2 2 7l10 5 10-5-10-5z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
-                <span>Configurable Workflow</span>
-              </div>
-              <div className="stk-label layer k-data">
-                <svg viewBox="0 0 24 24" {...stroke}><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4" /></svg>
-                <span>Data &amp; Integrations</span>
-              </div>
-              <div className="stk-label layer k-infra">
-                <svg viewBox="0 0 24 24" {...stroke}><rect x="3" y="3" width="18" height="7" rx="2" /><rect x="3" y="14" width="18" height="7" rx="2" /></svg>
-                <span>Enterprise Infrastructure</span>
-              </div>
-              <div className="stk-chip c-data">
-                <span className="chip-ic"><svg viewBox="0 0 24 24" {...stroke}><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4" /></svg></span>
-                <span className="chip-tx"><b>Data Integration</b><small>Connect any source</small></span>
-              </div>
-              <div className="stk-chip c-agents">
-                <span className="chip-ic"><svg viewBox="0 0 24 24" {...stroke}><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /></svg></span>
-                <span className="chip-tx"><b>AI &amp; Automation</b><small>Agentic and beyond</small></span>
-              </div>
-              <div className="stk-chip c-wf">
-                <span className="chip-ic"><svg viewBox="0 0 24 24" {...stroke}><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8 16.5l8-9M18 8.5v7" /></svg></span>
-                <span className="chip-tx"><b>Workflow Automation</b><small>Rules &amp; approvals</small></span>
-              </div>
-              <div className="stk-chip c-gov">
-                <span className="chip-ic"><svg viewBox="0 0 24 24" {...stroke}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg></span>
-                <span className="chip-tx"><b>Governance &amp; Control</b><small>Audit-ready by design</small></span>
-              </div>
-            </div>
+            <div className="hero-photo"><img src="/ai-governance-framework.jpg" alt="AI and legal scrutiny: a circuit-board AI chip beside a wireframe gavel" /><span className="hp-tag t1">Property valuation</span><span className="hp-tag t2">Legal scrutiny</span><span className="hp-tag t3">Agentic and beyond</span></div>
           </div>
         </div>
         <div className="bg-shape shape-1"></div>
@@ -126,10 +88,10 @@ export default function HomeView() {
         </div>
       </section>
 
-      <section className="ed-section">
+      <section id="about" className="ed-section">
         <div className="container ed-split">
           <div className="ed-lead reveal">
-            <span className="ed-eyebrow">Industry overview</span>
+            <span className="ed-eyebrow">About Valutek</span>
             <h2>Intelligent systems for high-stakes industries</h2>
           </div>
           <div className="ed-prose reveal">
@@ -167,6 +129,44 @@ export default function HomeView() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="ed-dark">
+        <div className="container">
+          <div className="ed-cols two">
+            <div className="ed-col reveal"><span className="ed-eyebrow light">Our vision</span><h3>To be the trusted system of action for high-stakes operations.</h3><p>Every file has an owner, a clear status and a decision that can be explained.</p></div>
+            <div className="ed-col reveal"><span className="ed-eyebrow light">Our mission</span><h3>Faster, more consistent work, with responsible AI.</h3><p>We help organizations complete verification, legal scrutiny and related work faster and more consistently, by combining configurable workflows with responsible AI around the systems they already use.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="ed-section">
+        <div className="container ed-split">
+          <div className="ed-lead reveal">
+            <span className="ed-eyebrow">Principles</span>
+            <h2>What we believe</h2>
+          </div>
+          <ol className="ed-rows">
+            {PRINCIPLES.map(([t, d], i) => (
+              <li key={t} className="ed-row reveal">
+                <span className="ed-num">{String(i + 1).padStart(2, "0")}</span>
+                <div><h3>{t}</h3><p>{d}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="ed-section ed-band">
+        <div className="container text-center">
+          <span className="ed-eyebrow">Our focus</span>
+          <h2 className="section-title">What sits behind every secured home loan</h2>
+          <div className="fo-focus">
+            <div className="fo-q reveal"><span>Question one</span><h3>Is the title clear?</h3></div>
+            <div className="fo-q reveal"><span>Question two</span><h3>Is the value fair?</h3></div>
+          </div>
+          <p className="vt-note" style={{ fontStyle: "normal", fontSize: "1.05rem", color: "#475569" }}>Both depend on people outside the lender&apos;s own systems. That is where we started.</p>
         </div>
       </section>
 
